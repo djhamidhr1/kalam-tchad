@@ -11,8 +11,6 @@ Kalam Tchad a été développé avec des ressources publiées par des tiers. Cha
 | Enregistrements audio de la Bible | Faith Comes By Hearing |
 | Ouvrages de référence (Pommerol, Carbou…) | Leurs éditeurs respectifs |
 
-Une demande d'autorisation de redistribution est en cours. Si elle aboutit, un jeu de données sera publié séparément avec sa propre licence.
-
 ## Structure attendue
 
 ```

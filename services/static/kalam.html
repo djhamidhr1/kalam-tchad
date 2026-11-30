@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3ece0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141c" media="(prefers-color-scheme: dark)">
+<title>Kalam · arabe tchadien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --paper:#f3ece0;--paper-deep:#e9dfcd;--card:#fbf7f0;--card-hi:#fffdf9;
+  --ink:#1a1d2b;--ink-2:#454a5e;--muted:#6b6455;--line:#ddd2bf;--line-soft:#e9e1d2;
+  --indigo:#25346e;--indigo-hi:#31458c;--indigo-soft:#e2e5f1;--on-indigo:#f7f3ea;
+  --clay:#a3471f;--clay-soft:#f4dfd2;--ok:#2d6a48;--ok-soft:#dbeadf;--warn:#86590a;--warn-soft:#f4e5c3;--err:#a8321f;
+  --serif:"Instrument Serif",ui-serif,Georgia,serif;--sans:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;--arabic:"Amiri","Noto Naskh Arabic",serif;
+  --ease:cubic-bezier(.23,1,.32,1);--r-lg:20px;--r-md:12px;--r-sm:8px;
+  --shadow:0 1px 0 rgb(255 255 255 / .6) inset,0 1px 2px rgb(40 30 10 / .05),0 8px 24px -12px rgb(40 30 10 / .18);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#12141c;--paper-deep:#0d0f15;--card:#191c27;--card-hi:#1f2330;
+  --ink:#ece5d6;--ink-2:#b8b2a4;--muted:#8a8578;--line:#2b2f3e;--line-soft:#232734;
+  --indigo:#9fb0ee;--indigo-hi:#b7c4f4;--indigo-soft:#232a45;--on-indigo:#11152a;
+  --clay:#e48452;--clay-soft:#3a2419;--ok:#7fd3a2;--ok-soft:#1b3326;--warn:#efc067;--warn-soft:#3a2f17;--err:#ff8c78;
+  --shadow:0 1px 0 rgb(255 255 255 / .04) inset,0 12px 30px -16px rgb(0 0 0 / .6);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--paper) var(--grain);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- structure ---------- */
+.shell{display:grid;grid-template-columns:1fr;min-height:100dvh}
+.rail{position:fixed;inset:auto 0 0 0;z-index:20;background:color-mix(in srgb,var(--card) 88%,transparent);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.brand,.pattern,.rail-foot{display:none}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:var(--r-md);
+  color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.01em;transition:color .2s ease,background-color .2s ease}
+.nav button svg.i{width:22px;height:22px}
+.nav button[aria-current=page]{color:var(--indigo);background:var(--indigo-soft)}
+main{padding:calc(20px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));max-width:1080px;width:100%;margin:0 auto;min-width:0}
+.mobile-brand{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.mobile-brand b{font:400 1.9rem/1 var(--serif)}.mobile-brand span{font:700 1.35rem/1 var(--arabic);color:var(--clay)}
+@media (min-width:900px){
+  .shell{grid-template-columns:248px 1fr}
+  .rail{position:sticky;top:0;align-self:start;inset:auto;height:100dvh;display:flex;flex-direction:column;gap:26px;padding:30px 18px;border-top:0;
+    border-right:1px solid var(--line);background:var(--paper-deep) var(--grain);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .brand{display:block;padding:0 10px}
+  .brand .word{display:flex;align-items:baseline;gap:10px}
+  .brand b{font:400 2.5rem/1 var(--serif);letter-spacing:-.01em}
+  .brand .ar{font:700 1.65rem/1 var(--arabic);color:var(--clay)}
+  .brand small{display:block;margin-top:10px;color:var(--muted);font-size:.84rem;line-height:1.45}
+  .pattern{display:block}
+  .nav{grid-template-columns:1fr;gap:2px}
+  .nav button{flex-direction:row;gap:12px;padding:11px 12px;font-size:.95rem;font-weight:500;color:var(--ink-2)}
+  .nav button svg.i{width:20px;height:20px}
+  .nav button:hover{background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink)}
+  .nav button[aria-current=page]{background:var(--card);color:var(--indigo);box-shadow:var(--shadow);font-weight:600}
+  .rail-foot{display:block;margin-top:auto;padding:14px 12px 0;border-top:1px solid var(--line);font-size:.8rem;line-height:1.6;color:var(--muted)}
+  main{padding:48px 52px 64px}
+  .mobile-brand{display:none}
+}
+.pattern{height:12px;margin:0 10px;opacity:.5;background:
+  repeating-linear-gradient(135deg,var(--clay) 0 1.5px,transparent 1.5px 8px),
+  repeating-linear-gradient(45deg,var(--indigo) 0 1.5px,transparent 1.5px 8px);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:8px;vertical-align:1px}
+.dot.on{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+
+/* ---------- typographie ---------- */
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin:0 0 10px}
+h1{font:400 clamp(2.2rem,1.6rem + 2.2vw,3.3rem)/1.02 var(--serif);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--indigo)}
+.lede{color:var(--ink-2);max-width:58ch;margin:0 0 30px;font-size:1.03rem;text-wrap:pretty}
+h2{font:600 1rem/1.3 var(--sans);margin:0 0 4px}
+.muted{color:var(--muted);font-size:.88rem}
+section[role=tabpanel]{display:none}section[role=tabpanel].on{display:block;animation:enter .32s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+
+/* ---------- surfaces et contrôles ---------- */
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card-hi);color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:transform .16s var(--ease),background-color .2s ease,border-color .2s ease,color .2s ease}
+.btn svg.i{width:18px;height:18px}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--indigo);border-color:var(--indigo);color:var(--on-indigo)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn.icon{width:42px;padding:0}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{border-color:var(--ink-2)}.btn.primary:hover{background:var(--indigo-hi);border-color:var(--indigo-hi)}
+  .btn.ghost:hover{background:var(--paper-deep);border-color:transparent;color:var(--ink)}
+}
+.field{display:grid;gap:6px}
+.field>span{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.input{width:100%;min-height:46px;padding:11px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--card-hi);
+  transition:border-color .2s ease,box-shadow .2s ease;font-size:16px}
+.input::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+.input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px var(--indigo-soft)}
+select.input{appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d7667' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+.grid{display:grid;gap:14px}
+@media (min-width:700px){.grid.cols-3{grid-template-columns:2fr 1fr 1fr}.grid.cols-2{grid-template-columns:1fr 1fr}}
+.status{min-height:1.4em;margin:12px 0 0;font-size:.9rem;color:var(--ink-2)}.status.err{color:var(--err)}
+.bar{display:block;height:6px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--indigo),var(--clay));transition:width .5s var(--ease)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:.74rem;font-weight:700;letter-spacing:.02em;
+  background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.busy{background:var(--indigo-soft);color:var(--indigo)}.chip.err{background:var(--clay-soft);color:var(--err)}
+.chip.busy::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.empty{display:grid;place-items:center;gap:10px;text-align:center;padding:48px 20px;color:var(--muted)}
+.empty b{font:400 1.7rem/1.1 var(--serif);color:var(--ink)}
+
+/* ---------- 1. enregistrer ---------- */
+.studio{position:relative;overflow:hidden;padding:34px 22px 30px;text-align:center}
+.studio::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:85%;background:radial-gradient(closest-side,var(--clay-soft),transparent);pointer-events:none}
+.wave{position:relative;display:block;width:100%;height:96px;margin:0 auto 24px}
+.mic{position:relative;width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;margin:0 auto;
+  background:var(--clay);color:#fff;box-shadow:0 12px 30px -10px color-mix(in srgb,var(--clay) 80%,transparent),inset 0 1px 0 rgb(255 255 255 / .25);
+  transition:transform .16s var(--ease),background-color .2s ease}
+.mic svg.i{width:34px;height:34px;stroke-width:1.6}
+.mic:active{transform:scale(.96)}
+.mic::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--clay);opacity:0;transform:scale(.9);transition:opacity .3s ease,transform .3s var(--ease)}
+.mic.live{background:var(--ink);color:var(--paper)}.mic.live::after{opacity:.5;transform:scale(1);animation:ring 1.6s var(--ease) infinite}
+@keyframes ring{70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
+.clock{position:relative;font:400 2.8rem/1 var(--serif);font-variant-numeric:tabular-nums;margin:22px 0 6px}
+.studio .status{position:relative;margin:0}
+.take{display:none;margin-top:16px}.take.on{display:block;animation:enter .3s var(--ease)}
+.take audio{width:100%;margin:8px 0 16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.actions .field{flex:1 1 220px}
+
+/* ---------- 2. importer ---------- */
+.drop{display:grid;place-items:center;gap:8px;text-align:center;padding:34px 18px;border:1.5px dashed var(--line);border-radius:var(--r-lg);
+  background:var(--card-hi);cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.drop:hover,.drop.over{border-color:var(--indigo);background:var(--indigo-soft)}
+.drop .glyph{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--indigo-soft);color:var(--indigo)}
+.drop .glyph svg.i{width:26px;height:26px}
+.drop b{font-weight:600}.drop .file-name{font-weight:600;color:var(--indigo);word-break:break-all}
+.split{display:grid;gap:18px}@media (min-width:1100px){.split{grid-template-columns:1.2fr 1fr;align-items:start}}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;margin:4px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:.92rem;color:var(--ink-2);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font:400 1.05rem/1 var(--serif);color:var(--clay)}
+.steps b{color:var(--ink);font-weight:600}
+
+/* ---------- 3. révision ---------- */
+.review{display:grid;gap:18px;min-width:0}
+.media-list{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;min-width:0}
+@media (min-width:1240px){.review{grid-template-columns:270px minmax(0,1fr);align-items:start}
+  .media-list{flex-direction:column;overflow-x:hidden;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto}}
+.m-item{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 236px;scroll-snap-align:start;display:grid;gap:7px;padding:14px;border-radius:var(--r-md);
+  border:1px solid var(--line-soft);background:var(--card);transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+@media (min-width:1240px){.m-item{flex:none}}
+.m-item:hover{border-color:var(--line)}
+.m-item[aria-current=true]{border-color:var(--indigo);background:var(--card-hi);box-shadow:0 0 0 3px var(--indigo-soft)}
+.m-item .t{font-weight:600;font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m-item .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem}
+.m-item .meta svg.i{width:15px;height:15px}
+.m-item .bar{height:4px}
+.head-card{padding:24px 24px 18px}
+.head-top{display:flex;gap:12px 18px;align-items:flex-start;justify-content:space-between}
+.title-input{display:block;width:calc(100% + 16px);margin:-4px -8px 0;padding:4px 8px;border:0;border-radius:var(--r-sm);background:transparent;resize:none;
+  font:400 1.85rem/1.12 var(--serif);color:var(--ink);field-sizing:content;overflow:hidden;transition:background-color .2s ease,box-shadow .2s ease}
+.title-input:hover{background:color-mix(in srgb,var(--paper) 75%,transparent)}
+.title-input:focus{outline:none;background:var(--card-hi);box-shadow:0 0 0 1.5px var(--indigo)}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;z-index:15;top:calc(100% + 8px);left:0;min-width:270px;padding:6px;border-radius:var(--r-md);background:var(--card-hi);
+  border:1px solid var(--line);box-shadow:0 18px 40px -16px rgb(30 20 5 / .35);transform-origin:top left;animation:pop .18s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.menu-list a{display:grid;gap:1px;padding:10px 12px;border-radius:var(--r-sm);text-decoration:none;color:var(--ink)}
+.menu-list a:hover,.menu-list a:focus-visible{background:var(--paper)}
+.menu-list b{font-weight:600;font-size:.9rem}.menu-list span{font-size:.78rem;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px;color:var(--muted);font-size:.84rem}
+.facts span{display:inline-flex;align-items:center;gap:6px}.facts svg.i{width:15px;height:15px}
+.minimap{position:relative;height:60px;margin:20px 0 4px;border-radius:var(--r-sm);background:var(--paper);cursor:pointer;overflow:hidden}
+.minimap canvas{position:absolute;inset:0;width:100%;height:100%}
+.minimap .head{position:absolute;top:0;bottom:0;width:2px;background:var(--clay);left:0;opacity:0;transition:opacity .2s ease}
+.minimap.playing .head{opacity:1}
+.legend{display:flex;gap:14px;font-size:.74rem;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.toolbar .spacer{flex:1}
+.progress-line{display:grid;gap:8px;margin-top:16px;font-size:.86rem;color:var(--ink-2)}
+.notice{margin:14px 0 0;padding:10px 14px;border-radius:var(--r-md);background:var(--clay-soft);color:var(--err);font-size:.88rem}
+details.full{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px}
+details.full summary{cursor:pointer;font-weight:600;font-size:.9rem;list-style:none;display:flex;align-items:center;gap:10px;color:var(--ink-2)}
+details.full summary::-webkit-details-marker{display:none}
+details.full summary::before{content:"";width:7px;height:7px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--ease)}
+details.full[open] summary::before{transform:rotate(45deg)}
+.full-text{white-space:pre-wrap;margin-top:12px;padding:16px 18px;border-radius:var(--r-md);background:var(--paper);max-height:320px;overflow:auto;font-size:.96rem;line-height:1.75}
+.seg-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 2px 12px}
+.seg-tools .count{font:400 1.25rem/1 var(--serif)}
+.segs{display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:16px 18px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line-soft);
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .3s ease;animation:enter .3s var(--ease) backwards;animation-delay:calc(min(var(--n,0),10) * 30ms)}
+.seg.playing{border-color:var(--clay);box-shadow:0 0 0 3px var(--clay-soft)}
+.seg.valide{border-color:color-mix(in srgb,var(--ok) 35%,var(--line-soft));background:linear-gradient(100deg,var(--ok-soft),var(--card) 180px)}
+.seg[hidden]{display:none}
+.seg-side{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}
+.play{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card-hi);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  transition:transform .16s var(--ease),background-color .2s ease,color .2s ease,border-color .2s ease}
+.play:active{transform:scale(.94)}.play svg.i{width:16px;height:16px}
+.playing .play{background:var(--clay);border-color:var(--clay);color:#fff}
+.tc{font-size:.72rem;font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.02em}
+.seg-top{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin-bottom:2px}
+.ar{direction:rtl;text-align:right;font:400 1.4rem/1.55 var(--arabic);color:var(--ink-2);margin:0;flex:1;min-width:0}
+.validate{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:99px;border:1px solid var(--line);
+  font-size:.8rem;font-weight:700;color:var(--ink-2);white-space:nowrap;background:var(--card-hi);
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease)}
+.validate svg.i{width:15px;height:15px;stroke-width:2.2}
+.validate:active{transform:scale(.96)}
+.validate[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--card-hi)}
+.lbl{display:block;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.edit{display:block;resize:none;border:0;border-radius:var(--r-sm);background:transparent;padding:5px 8px;margin:0 -8px;width:calc(100% + 16px);
+  field-sizing:content;min-height:1.6em;overflow:hidden;transition:background-color .2s ease,box-shadow .2s ease}
+.edit:hover{background:color-mix(in srgb,var(--paper) 75%,transparent)}
+.edit:focus{outline:none;background:var(--card-hi);box-shadow:0 0 0 1.5px var(--indigo)}
+.edit.ph{font-size:1.1rem;font-weight:600;color:var(--ink)}
+.edit.fr{font:italic 400 1.15rem/1.45 var(--serif);color:var(--ink-2)}
+.edit.ex{font-size:.88rem;color:var(--muted)}
+.saved{font-size:.74rem;color:var(--muted);min-height:1.1em;margin-top:4px}
+.orig{margin-top:4px;font-size:.8rem;color:var(--muted)}
+.orig summary{cursor:pointer;width:fit-content}
+.orig p{margin:6px 0 0;padding:8px 12px;border-left:2px solid var(--line)}
+@media (max-width:560px){.seg{grid-template-columns:minmax(0,1fr);padding:14px}.seg-side{flex-direction:row}.title-input{font-size:1.5rem}
+  .toolbar .btn.ghost{width:42px;padding:0}.wide-only{display:none}.head-card{padding:18px}}
+
+/* ---------- 4. bibliothèque ---------- */
+.search{position:relative;display:block}.search svg.i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search .input{padding-left:46px;min-height:54px;font-size:1.05rem;border-radius:999px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.filters .spacer{flex:1}
+.seg-switch{display:inline-flex;padding:3px;border-radius:999px;background:var(--paper-deep);border:1px solid var(--line-soft)}
+.seg-switch button{all:unset;cursor:pointer;padding:6px 13px;border-radius:999px;font-size:.84rem;font-weight:600;color:var(--ink-2);transition:background-color .2s ease,color .2s ease}
+.seg-switch button[aria-pressed=true]{background:var(--card-hi);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / .1)}
+.seg-switch button:focus-visible{outline:2px solid var(--indigo)}
+.filters select.input{width:auto;min-height:38px;border-radius:999px;font-size:.86rem;padding:6px 38px 6px 14px}
+.results{display:grid;gap:2px;margin-top:12px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 12px;border-radius:var(--r-md);transition:background-color .2s ease}
+.row:hover{background:var(--card)}
+.row.playing{background:var(--card);box-shadow:inset 3px 0 0 var(--clay)}
+.row .ph{font-weight:600}.row .fr{font:italic 400 1.05rem/1.4 var(--serif);color:var(--ink-2)}
+.row .src{font-size:.78rem;color:var(--muted);margin-top:3px}
+.row .src a{color:inherit;text-underline-offset:2px}
+mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 2px}
+@media (max-width:560px){.row{grid-template-columns:auto minmax(0,1fr)}.row .chip{grid-column:2;justify-self:start}}
+
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:40;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:.88rem;font-weight:600;transition:opacity .2s ease,transform .25s var(--ease);max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){.toast{bottom:28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="m16.5 5.2 3.6-1 2.6 15-3.6 1z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.3-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.7 6.1L4 8m0-4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2m3 0c-1 4-4 7-7 8m2-5c1.5 2.5 3.5 4 6 5"/><path d="m13 21 4-9 4 9m-6.8-3h5.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 12h18"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="word"><b>Kalam</b><span class="ar" lang="ar">كلام</span></div>
+      <small>L’arabe tchadien, écouté, écrit et traduit.</small>
+    </div>
+    <div class="pattern" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Sections">
+      <button data-tab="rec" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Enregistrer</span></button>
+      <button data-tab="import"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span>Importer</span></button>
+      <button data-tab="review"><svg class="i" aria-hidden="true"><use href="#i-review"/></svg><span>Révision</span></button>
+      <button data-tab="library"><svg class="i" aria-hidden="true"><use href="#i-library"/></svg><span>Bibliothèque</span></button>
+    </nav>
+    <div class="rail-foot" id="health"><span class="dot"></span>Connexion au serveur…</div>
+  </aside>
+
+  <main>
+    <div class="mobile-brand"><b>Kalam</b><span lang="ar">كلام</span></div>
+
+    <section id="rec" role="tabpanel" class="on" aria-labelledby="t-rec">
+      <p class="eyebrow">Enregistrer</p>
+      <h1 id="t-rec">Parlez, <em>Kalam</em> écoute.</h1>
+      <p class="lede">Enregistrez une phrase ou une conversation en arabe tchadien. Réécoutez la prise, puis envoyez-la pour obtenir la phonétique et la traduction.</p>
+      <div class="card studio">
+        <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+        <button class="mic" id="rec-btn" aria-label="Commencer l’enregistrement"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <div class="clock" id="rec-timer">0:00</div>
+        <p class="status" id="rec-status" role="status">Touchez le micro pour commencer.</p>
+      </div>
+      <div class="card take" id="rec-preview">
+        <h2>Votre prise</h2>
+        <audio id="rec-audio" controls></audio>
+        <div class="actions">
+          <label class="field"><span>Titre</span><input class="input" id="rec-title" placeholder="Salutations au marché de Dembé"></label>
+          <button class="btn ghost" id="rec-discard"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg>Recommencer</button>
+          <button class="btn primary" id="rec-send">Transcrire<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="import" role="tabpanel" aria-labelledby="t-import">
+      <p class="eyebrow">Importer</p>
+      <h1 id="t-import">Une vidéo, un audio, <em>un lien</em>.</h1>
+      <p class="lede">Kalam extrait la piste audio, découpe la parole en segments horodatés et propose pour chacun la phonétique latine, le français et une explication.</p>
+      <div class="split">
+        <div class="card grid">
+          <label class="drop" id="drop" for="file">
+            <span class="glyph"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span>
+            <b id="drop-label">Déposez un fichier ou touchez pour choisir</b>
+            <span class="muted">Audio ou vidéo, jusqu’à 700 Mo</span>
+          </label>
+          <input type="file" id="file" accept="audio/*,video/*" class="sr">
+          <div class="grid cols-3">
+            <label class="field"><span>Titre</span><input class="input" id="file-title" placeholder="Facultatif"></label>
+            <label class="field"><span>Début</span><input class="input" id="file-start" placeholder="0:00" inputmode="decimal"></label>
+            <label class="field"><span>Fin</span><input class="input" id="file-end" placeholder="Fin" inputmode="decimal"></label>
+          </div>
+          <div class="bar" id="file-progress" hidden><i></i></div>
+          <div><button class="btn primary" id="file-send">Importer et transcrire<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <div class="or">ou depuis un lien</div>
+          <form class="grid" id="url-form">
+            <label class="field"><span>Adresse</span><input class="input" id="url" type="url" required placeholder="https://www.facebook.com/…"></label>
+            <div class="grid cols-2">
+              <label class="field"><span>Début</span><input class="input" id="url-start" placeholder="0:00" inputmode="decimal"></label>
+              <label class="field"><span>Fin</span><input class="input" id="url-end" placeholder="Fin" inputmode="decimal"></label>
+            </div>
+            <div><button class="btn"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Télécharger et transcrire</button></div>
+          </form>
+          <p class="status" id="import-status" role="status"></p>
+        </div>
+        <div class="card">
+          <h2>Ce qui se passe ensuite</h2>
+          <ol class="steps">
+            <li><span><b>Reconnaissance.</b> Whisper écoute la piste et l’écrit en lettres arabes, segment par segment.</span></li>
+            <li><span><b>Phonétique et traduction.</b> Claude écrit chaque segment en lettres latines selon l’orthographe SIL, le traduit et l’explique, aidé par 19 000 mots tirés de la Bible en arabe tchadien.</span></li>
+            <li><span><b>Votre relecture.</b> Rien n’est validé automatiquement. Vous écoutez, corrigez et validez chaque segment.</span></li>
+          </ol>
+          <p class="muted" style="margin:20px 0 0">Comptez environ une minute et demie de traitement par minute de parole.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="review" role="tabpanel" aria-labelledby="t-review">
+      <p class="eyebrow" id="t-review">Révision</p>
+      <div class="review">
+        <div class="media-list" id="media-list" role="list" aria-label="Médias"></div>
+        <div id="review-main" style="min-width:0"></div>
+      </div>
+    </section>
+
+    <section id="library" role="tabpanel" aria-labelledby="t-library">
+      <p class="eyebrow">Bibliothèque</p>
+      <h1 id="t-library">Tout ce qui a été <em>dit</em>.</h1>
+      <p class="lede">Cherchez un mot en phonétique, en français ou en arabe, écoutez le passage et retrouvez la vidéo d’origine.</p>
+      <label class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Rechercher</span>
+        <input class="input" id="q" type="search" placeholder="salaam, merci, شكرا…" autocomplete="off"></label>
+      <div class="filters">
+        <div class="seg-switch" role="group" aria-label="État">
+          <button data-status="" aria-pressed="true">Tous</button><button data-status="a_relire" aria-pressed="false">À relire</button><button data-status="valide" aria-pressed="false">Validés</button>
+        </div>
+        <select class="input" id="lib-sort" aria-label="Trier">
+          <option value="chrono">Par média</option><option value="recent">Modifiés récemment</option><option value="phonetic">Ordre alphabétique</option><option value="duration">Les plus longs</option>
+        </select>
+        <span class="spacer"></span>
+        <a class="btn ghost" id="lib-export" href="/api/kalam/segments/export.jsonl" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Exporter</a>
+      </div>
+      <p class="muted" id="lib-count" role="status"></p>
+      <div class="results" id="lib-results"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+const $ = id => document.getElementById(id);
+const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clock = s => { s = Math.max(0, s || 0); const m = Math.floor(s / 60); return m + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+const tc = s => { s = Math.max(0, s || 0); const m = Math.floor(s / 60); return m + ':' + (s % 60).toFixed(1).padStart(4, '0'); };
+const parseTime = v => { v = (v || '').trim().replace(',', '.'); if (!v) return null; const p = v.split(':').map(Number); if (p.some(isNaN)) throw Error('Temps invalide : ' + v); return p.reduce((a, b) => a * 60 + b, 0); };
+const STATE = {importe:['En attente','busy'], en_file:['En attente','busy'], transcription:['Reconnaissance','busy'], traduction:['Traduction','busy'], pret:['À relire',''], erreur:['Erreur','err']};
+const BUSY = ['importe', 'en_file', 'transcription', 'traduction'];
+const SOURCE = {micro:'Micro', fichier:'Fichier', lien:'Lien', media_studio:'Media Studio'};
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+async function api(url, opts = {}) {
+  const res = await fetch(url, opts);
+  const data = (res.headers.get('content-type') || '').includes('json') ? await res.json() : await res.text();
+  if (!res.ok) throw Error(typeof data === 'object' && typeof data.detail === 'string' ? data.detail : 'Erreur ' + res.status);
+  return data;
+}
+const json = (method, body) => ({method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+let toastTimer;
+function toast(text) { const t = $('toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400); }
+
+/* ---------- navigation ---------- */
+const TABS = ['rec', 'import', 'review', 'library'];
+const navButtons = [...document.querySelectorAll('[data-tab]')];
+function showTab(name, mediaId) {
+  navButtons.forEach(b => b.dataset.tab === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('[role=tabpanel]').forEach(s => s.classList.toggle('on', s.id === name));
+  if (name === 'review') loadMediaList(mediaId).catch(e => $('review-main').innerHTML = `<p class="notice">${esc(e.message)}</p>`);
+  if (name === 'library') search();
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+  window.scrollTo({top:0});
+}
+navButtons.forEach(b => b.onclick = () => showTab(b.dataset.tab));
+window.addEventListener('hashchange', () => { const n = location.hash.slice(1); if (TABS.includes(n) && !$(n).classList.contains('on')) showTab(n); });
+
+async function health() {
+  try {
+    const h = await api('/api/kalam/health');
+    $('health').innerHTML = `<span class="dot on"></span>Serveur en ligne<br><span style="padding-left:15px;display:inline-block">${h.queue ? h.queue + ' traitement(s) en file' : 'Aucun traitement en file'}</span>`;
+  } catch { $('health').innerHTML = '<span class="dot"></span>Serveur injoignable'; }
+}
+health(); setInterval(health, 15000);
+
+/* ---------- lecteur partagé ---------- */
+const player = $('player'); let stopAt = null, playingEl = null, playingMedia = null;
+function setPlayIcon(el, on) { const b = el?.querySelector('[data-play]'); if (b) b.innerHTML = icon(on ? 'pause' : 'play'); }
+function stopPlaying() {
+  player.pause(); stopAt = null;
+  if (playingEl) { playingEl.classList.remove('playing'); setPlayIcon(playingEl, false); }
+  playingEl = null; $('minimap')?.classList.remove('playing');
+}
+function playRange(mediaId, start, end, el) {
+  if (el && playingEl === el && !player.paused) { stopPlaying(); return; }
+  stopPlaying();
+  const src = '/api/kalam/media/' + mediaId + '/audio';
+  playingEl = el; playingMedia = mediaId;
+  if (el) { el.classList.add('playing'); setPlayIcon(el, true); }
+  if (current?.id === mediaId) $('minimap')?.classList.add('playing');
+  const go = () => { player.currentTime = start; stopAt = end; player.play().catch(e => { stopPlaying(); toast('Lecture impossible : ' + e.message); }); };
+  if (!player.src.endsWith(src)) { player.src = src; player.addEventListener('loadedmetadata', go, {once:true}); player.load(); } else go();
+}
+player.ontimeupdate = () => {
+  if (stopAt !== null && player.currentTime >= stopAt) stopPlaying();
+  const head = document.querySelector('#minimap .head');
+  if (head && current && playingMedia === current.id) head.style.left = (100 * player.currentTime / Math.max(1, current.duration)) + '%';
+};
+player.onended = stopPlaying;
+
+/* ---------- 1. enregistrer ---------- */
+let recorder, recStream, recChunks = [], recBlob = null, recTimer, recStart, audioCtx, raf;
+const MAX_REC = 10 * 60, wave = $('wave'), wctx = wave.getContext('2d');
+function sizeCanvas(c) { const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; c.width = Math.max(1, Math.round(r.width * d)); c.height = Math.max(1, Math.round(r.height * d)); return d; }
+/* au repos : une empreinte vocale stylisée (deux mots), jamais une ligne plate */
+const restLevels = () => Array.from({length:64}, (_, i) => {
+  const env = Math.exp(-((i - 20) ** 2) / 90) * .7 + Math.exp(-((i - 44) ** 2) / 60) * .55;
+  return .05 + env * (.55 + .45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .63)));
+});
+const levels = restLevels();
+function drawWave() {
+  const d = sizeCanvas(wave), w = wave.width, h = wave.height, n = levels.length, gap = 4 * d, bw = Math.max(2 * d, (w - gap * (n - 1)) / n);
+  const live = recorder?.state === 'recording';
+  wctx.clearRect(0, 0, w, h);
+  levels.forEach((v, i) => {
+    const bh = Math.max(4 * d, v * h * .95), x = i * (bw + gap), y = (h - bh) / 2;
+    wctx.fillStyle = live && i > n - 6 ? css('--clay') : css('--ink-2');
+    wctx.globalAlpha = live ? .2 + .8 * (i / n) : .28;
+    wctx.beginPath(); wctx.roundRect ? wctx.roundRect(x, y, bw, bh, bw / 2) : wctx.rect(x, y, bw, bh); wctx.fill();
+  });
+  wctx.globalAlpha = 1;
+}
+drawWave(); addEventListener('resize', drawWave);
+function recIdle() { const b = $('rec-btn'); b.classList.remove('live'); b.innerHTML = icon('mic'); b.setAttribute('aria-label', 'Commencer l’enregistrement'); }
+$('rec-btn').onclick = async () => {
+  if (recorder?.state === 'recording') { recorder.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { $('rec-status').textContent = 'Le micro exige une connexion sécurisée (HTTPS). Passez par l’onglet Importer.'; return; }
+  try { recStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}}); }
+  catch { $('rec-status').textContent = 'Accès au micro refusé. Autorisez-le dans le navigateur.'; return; }
+  stopPlaying();
+  const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+  recorder = new MediaRecorder(recStream, mime ? {mimeType:mime} : {});
+  recChunks = [];
+  recorder.ondataavailable = e => e.data.size && recChunks.push(e.data);
+  recorder.onstop = () => {
+    clearInterval(recTimer); cancelAnimationFrame(raf); audioCtx?.close(); recStream.getTracks().forEach(t => t.stop());
+    recIdle(); drawWave();
+    recBlob = new Blob(recChunks, {type:recorder.mimeType || 'audio/webm'});
+    $('rec-audio').src = URL.createObjectURL(recBlob); $('rec-preview').classList.add('on');
+    $('rec-status').textContent = 'Prise terminée. Réécoutez-la avant de l’envoyer.';
+  };
+  recorder.start(1000); recStart = Date.now(); levels.fill(0);
+  const b = $('rec-btn'); b.classList.add('live'); b.innerHTML = icon('stop'); b.setAttribute('aria-label', 'Arrêter l’enregistrement');
+  $('rec-status').textContent = 'Kalam vous écoute. Touchez à nouveau pour arrêter.'; $('rec-preview').classList.remove('on');
+  recTimer = setInterval(() => { const s = (Date.now() - recStart) / 1000; $('rec-timer').textContent = clock(s); if (s >= MAX_REC) recorder.stop(); }, 250);
+  try {
+    audioCtx = new AudioContext(); const an = audioCtx.createAnalyser(); an.fftSize = 1024;
+    audioCtx.createMediaStreamSource(recStream).connect(an);
+    const buf = new Uint8Array(an.fftSize); let last = 0;
+    const tick = t => {
+      if (t - last > 70) { an.getByteTimeDomainData(buf); let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+        levels.push(Math.min(1, peak / 80)); levels.shift(); drawWave(); last = t; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  } catch { /* l’onde est facultative */ }
+};
+function resetTake() { recBlob = null; $('rec-preview').classList.remove('on'); $('rec-timer').textContent = '0:00'; restLevels().forEach((v, i) => levels[i] = v); drawWave(); $('rec-status').textContent = 'Touchez le micro pour commencer.'; }
+$('rec-discard').onclick = resetTake;
+$('rec-send').onclick = async () => {
+  if (!recBlob) return;
+  const ext = recBlob.type.includes('mp4') ? 'm4a' : recBlob.type.includes('ogg') ? 'ogg' : 'webm';
+  const title = $('rec-title').value.trim() || 'Prise du ' + new Date().toLocaleString('fr-FR', {dateStyle:'medium', timeStyle:'short'});
+  $('rec-send').disabled = true; $('rec-status').textContent = 'Envoi de la prise…';
+  try {
+    const item = await upload(recBlob, 'micro.' + ext, title, 'micro');
+    $('rec-title').value = ''; resetTake(); toast('Prise envoyée. Transcription en cours.');
+    showTab('review', item.id);
+  } catch (e) { $('rec-status').textContent = e.message; } finally { $('rec-send').disabled = false; }
+};
+
+/* ---------- 2. importer ---------- */
+function upload(blob, filename, title, source, clipStart = 0, clipEnd = null, bar = null) {
+  const qs = new URLSearchParams({filename, title, source, clip_start:clipStart || 0});
+  if (clipEnd) qs.set('clip_end', clipEnd);
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/kalam/media/upload?' + qs);
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    if (bar) xhr.upload.onprogress = e => { if (e.lengthComputable) bar.style.width = (100 * e.loaded / e.total) + '%'; };
+    xhr.onload = () => { let d = {}; try { d = JSON.parse(xhr.responseText); } catch {}
+      xhr.status < 300 ? resolve(d) : reject(Error(typeof d.detail === 'string' ? d.detail : 'Erreur ' + xhr.status)); };
+    xhr.onerror = () => reject(Error('Connexion perdue pendant l’envoi.'));
+    xhr.send(blob);
+  });
+}
+function importMsg(text, error = false) { const s = $('import-status'); s.className = 'status' + (error ? ' err' : ''); s.textContent = text; }
+const drop = $('drop');
+function showFile() { const f = $('file').files[0]; $('drop-label').innerHTML = f ? `<span class="file-name">${esc(f.name)}</span>` : 'Déposez un fichier ou touchez pour choisir'; }
+$('file').onchange = showFile;
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { if (e.dataTransfer.files[0]) { $('file').files = e.dataTransfer.files; showFile(); } });
+$('file-send').onclick = async () => {
+  const file = $('file').files[0];
+  if (!file) { importMsg('Choisissez d’abord un fichier.', true); return; }
+  try {
+    const start = parseTime($('file-start').value) || 0, end = parseTime($('file-end').value);
+    $('file-send').disabled = true; $('file-progress').hidden = false; importMsg('Envoi de ' + file.name + '…');
+    const item = await upload(file, file.name, $('file-title').value.trim(), 'fichier', start, end, $('file-progress').firstElementChild);
+    $('file').value = ''; showFile(); importMsg('');
+    toast('Fichier importé. Transcription en cours.');
+    showTab('review', item.id);
+  } catch (e) { importMsg(e.message, true); }
+  finally { $('file-send').disabled = false; $('file-progress').hidden = true; }
+};
+$('url-form').onsubmit = async e => {
+  e.preventDefault(); const btn = e.submitter;
+  try {
+    const body = {url:$('url').value.trim(), clip_start:parseTime($('url-start').value) || 0, clip_end:parseTime($('url-end').value)};
+    btn.disabled = true; importMsg('Téléchargement du lien, cela peut prendre une minute…');
+    const item = await api('/api/kalam/media/url', json('POST', body));
+    $('url').value = ''; importMsg(''); toast('Lien téléchargé. Transcription en cours.');
+    showTab('review', item.id);
+  } catch (err) { importMsg(err.message, true); } finally { btn.disabled = false; }
+};
+
+/* ---------- 3. révision ---------- */
+let current = null, pollTimer = null, mediaCache = [];
+const peaksCache = {};
+function chip(status) { const [label, cls] = STATE[status] || [status, '']; return `<span class="chip ${cls}">${label}</span>`; }
+async function loadMediaList(select) {
+  mediaCache = await api('/api/kalam/media');
+  const want = select || (mediaCache.some(m => m.id === current?.id) ? current.id : mediaCache[0]?.id);
+  renderMediaList(want);
+  if (want) await loadMedia(want);
+  else $('review-main').innerHTML = `<div class="card empty"><b>Rien à relire pour l’instant.</b><span>Enregistrez une prise ou importez une vidéo pour commencer.</span><button class="btn primary" data-go="import">Importer un média</button></div>`;
+  $('review-main').querySelector('[data-go]')?.addEventListener('click', () => showTab('import'));
+}
+function renderMediaList(active) {
+  $('media-list').innerHTML = mediaCache.map(m => {
+    const pct = m.segment_count ? Math.round(100 * m.validated_count / m.segment_count) : 0;
+    return `<button class="m-item" role="listitem" data-id="${m.id}" aria-current="${m.id === active}">
+      <span class="t">${esc(m.title)}</span>
+      <span class="meta">${icon(m.kind === 'video' ? 'film' : 'wave')}${clock(m.duration)} ${chip(m.status)}</span>
+      <span class="bar"><i style="width:${pct}%"></i></span>
+      <span class="meta">${m.validated_count} validés sur ${m.segment_count}</span></button>`;
+  }).join('');
+  $('media-list').querySelectorAll('.m-item').forEach(b => b.onclick = () => { stopPlaying(); renderMediaList(b.dataset.id); loadMedia(b.dataset.id); });
+}
+async function loadMedia(id, polling = false) {
+  clearTimeout(pollTimer);
+  const m = await api('/api/kalam/media/' + id);
+  if (polling && current?.id !== id) return;
+  const busy = BUSY.includes(m.status);
+  const fresh = !polling || current.status !== m.status || current.segments.length !== m.segments.length;
+  current = m;
+  if (fresh) renderReview(m, busy); else updateProgress(m);
+  if (busy) pollTimer = setTimeout(() => loadMedia(id, true).catch(() => {}), 2500);
+  else if (polling) { const i = mediaCache.findIndex(x => x.id === id); if (i >= 0) { mediaCache[i] = m; renderMediaList(id); } }
+}
+const STEP = {importe:'Préparation de l’audio', en_file:'En attente de traitement', transcription:'Reconnaissance de la parole', traduction:'Phonétique, traduction et explications'};
+function progressText(m) { return `${STEP[m.status] || ''}, ${Math.round(m.progress * 100)} %`; }
+function updateProgress(m) { const b = document.querySelector('#review-main .progress-line'); if (b) { b.querySelector('i').style.width = Math.round(m.progress * 100) + '%'; b.querySelector('span').textContent = progressText(m); } }
+
+function renderReview(m, busy) {
+  const validated = m.segments.filter(s => s.status === 'valide').length;
+  $('review-main').innerHTML = `
+    <div class="card head-card">
+      <div class="head-top">
+        <div style="min-width:0;flex:1"><label class="sr" for="media-title">Titre du média</label>
+          <textarea class="title-input" id="media-title" rows="1" maxlength="200" spellcheck="false" title="Touchez pour renommer">${esc(m.title)}</textarea>
+          <div class="facts"><span>${icon(m.kind === 'video' ? 'film' : 'wave')}${m.kind === 'video' ? 'Vidéo' : 'Audio'}</span>
+            <span>${icon('clock')}${clock(m.duration)}${m.clip_start ? ', extrait à ' + clock(m.clip_start) : ''}</span>
+            <span>${icon('source')}${SOURCE[m.source] || esc(m.source)}</span>${chip(m.status)}</div></div>
+        <button class="play" data-play id="play-all" aria-label="Écouter tout le média">${icon('play')}</button>
+      </div>
+      ${m.duration && m.segments.length ? `<div class="minimap" id="minimap" title="Touchez pour écouter à partir de ce point"><canvas></canvas><span class="head"></span></div>
+        <div class="legend"><span><i style="background:var(--indigo-soft)"></i>Parole détectée</span><span><i style="background:var(--ok)"></i>Validé</span></div>` : ''}
+      ${busy ? `<div class="progress-line"><span>${progressText(m)}</span><div class="bar"><i style="width:${Math.round(m.progress * 100)}%"></i></div></div>` : ''}
+      ${m.error ? `<p class="notice">${esc(m.error)}</p>` : ''}
+      <div class="toolbar">
+        <details class="menu"><summary class="btn">${icon('download')}Exporter</summary>
+          <div class="menu-list">
+            <a href="/api/kalam/media/${m.id}/export.srt?field=phonetic" download><b>Sous-titres phonétiques</b><span>SRT, lettres latines</span></a>
+            <a href="/api/kalam/media/${m.id}/export.srt?field=french" download><b>Sous-titres en français</b><span>SRT, traduction</span></a>
+            <a href="/api/kalam/media/${m.id}/export.jsonl" download><b>Données complètes</b><span>JSONL, avec propositions d’origine</span></a>
+            <a href="/api/kalam/media/${m.id}/original" download><b>Fichier d’origine</b><span>Tel qu’importé</span></a>
+          </div></details>
+        <span class="spacer"></span>
+        <button class="btn ghost" data-act="translate" aria-label="Retraduire" title="Refaire phonétique et traduction, sans toucher aux segments validés" ${busy || !m.segment_count ? 'disabled' : ''}>${icon('translate')}<span class="wide-only">Retraduire</span></button>
+        <button class="btn ghost" data-act="transcribe" aria-label="Retranscrire" title="Relancer la reconnaissance vocale" ${busy ? 'disabled' : ''}>${icon('refresh')}<span class="wide-only">Retranscrire</span></button>
+      </div>
+      ${m.segments.length ? `<details class="full" id="full-box"><summary>Lire et copier le texte complet</summary>
+        <div class="toolbar"><div class="seg-switch" role="group" aria-label="Texte affiché">
+          <button data-full="phonetic" aria-pressed="true">Phonétique</button><button data-full="french" aria-pressed="false">Français</button>
+          <button data-full="both" aria-pressed="false">Les deux</button><button data-full="arabic" aria-pressed="false">Arabe</button></div>
+          <button class="btn" id="full-copy">${icon('copy')}Copier</button></div>
+        <div class="full-text" id="full-text"></div></details>` : ''}
+    </div>
+    ${m.segments.length ? `<div class="seg-tools"><span class="count" id="seg-count">${validated} validés sur ${m.segments.length}</span>
+      <div class="seg-switch" role="group" aria-label="Segments affichés"><button data-show="all" aria-pressed="true">Tous</button><button data-show="a_relire" aria-pressed="false">À relire</button><button data-show="valide" aria-pressed="false">Validés</button></div></div>
+      <div class="segs" id="segs">${m.segments.map(segmentHtml).join('')}</div>`
+    : `<div class="card empty" style="margin-top:18px"><b>${busy ? 'Kalam travaille.' : 'Aucune parole trouvée.'}</b><span>${busy ? 'Les segments apparaîtront ici dès la fin de la reconnaissance.' : 'Essayez un autre extrait ou relancez la transcription.'}</span></div>`}`;
+  bindReview(m);
+}
+function segmentHtml(s, i) {
+  const changed = s.phonetic !== s.auto_phonetic || s.french !== s.auto_french || s.explanation !== s.auto_explanation;
+  const on = s.status === 'valide';
+  return `<article class="seg ${s.status}" data-id="${s.id}" data-status="${s.status}" style="--n:${i}">
+    <div class="seg-side"><button class="play" data-play aria-label="Écouter de ${tc(s.start)} à ${tc(s.end)}">${icon('play')}</button><span class="tc">${tc(s.start)}</span></div>
+    <div style="min-width:0">
+      <div class="seg-top"><p class="ar" lang="ar" dir="rtl">${esc(s.arabic)}</p>
+        <button class="validate" aria-pressed="${on}">${icon('check')}<span>${on ? 'Validé' : 'Valider'}</span></button></div>
+      <label class="lbl" for="ph-${s.id}">Phonétique</label>
+      <textarea class="edit ph" id="ph-${s.id}" data-f="phonetic" rows="1" spellcheck="false" autocapitalize="off" placeholder="Écrire la phonétique">${esc(s.phonetic)}</textarea>
+      <label class="lbl" for="fr-${s.id}">Français</label>
+      <textarea class="edit fr" id="fr-${s.id}" data-f="french" rows="1" placeholder="Traduction française">${esc(s.french)}</textarea>
+      <label class="lbl" for="ex-${s.id}">Explication</label>
+      <textarea class="edit ex" id="ex-${s.id}" data-f="explanation" rows="1" placeholder="Sens d’un mot, tournure, doute">${esc(s.explanation)}</textarea>
+      <div class="saved" aria-live="polite"></div>
+      ${changed ? `<details class="orig"><summary>Voir la proposition automatique</summary><p>${esc(s.auto_phonetic)}<br><i>${esc(s.auto_french)}</i><br>${esc(s.auto_explanation)}</p></details>` : ''}
+    </div></article>`;
+}
+function bindReview(m) {
+  $('review-main').querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+    if (b.dataset.act === 'transcribe' && m.segments.length && !confirm('Retranscrire remplace tous les segments, y compris vos corrections et validations. Continuer ?')) return;
+    try { await api(`/api/kalam/media/${m.id}/${b.dataset.act}`, {method:'POST'}); toast(b.dataset.act === 'translate' ? 'Nouvelle traduction lancée.' : 'Nouvelle transcription lancée.'); loadMedia(m.id); }
+    catch (e) { toast(e.message); }
+  });
+  $('play-all').onclick = () => playRange(m.id, 0, m.duration, $('review-main').querySelector('.head-card'));
+  const title = $('media-title');
+  title.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); title.blur(); } if (e.key === 'Escape') { title.value = m.title; title.blur(); } };
+  title.onblur = async () => {
+    const value = title.value.replace(/\s+/g, ' ').trim();
+    if (!value) { title.value = m.title; return; }
+    if (value === m.title) return;
+    try { const out = await api('/api/kalam/media/' + m.id, json('PATCH', {title:value})); m.title = out.title;
+      const i = mediaCache.findIndex(x => x.id === m.id); if (i >= 0) { mediaCache[i].title = out.title; renderMediaList(m.id); } toast('Titre enregistré.'); }
+    catch (e) { title.value = m.title; toast(e.message); }
+  };
+  const menu = $('review-main').querySelector('.menu');
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.open = false);
+  drawMinimap(m);
+  let fullField = 'phonetic';
+  const fullText = () => m.segments.map(s => fullField === 'both' ? `${s.phonetic}\n${s.french}` : s[fullField]).filter(t => t && t.trim()).join(fullField === 'both' ? '\n\n' : '\n');
+  const renderFull = () => { if ($('full-text')) $('full-text').textContent = fullText(); };
+  $('full-box')?.addEventListener('toggle', renderFull);
+  document.querySelectorAll('[data-full]').forEach(b => b.onclick = () => { fullField = b.dataset.full; document.querySelectorAll('[data-full]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderFull(); });
+  if ($('full-copy')) $('full-copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(fullText()); toast('Texte copié.'); }
+    catch { renderFull(); const r = document.createRange(); r.selectNodeContents($('full-text')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Texte sélectionné, copiez-le.'); }
+  };
+  document.querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-show]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('#segs .seg').forEach(card => card.hidden = b.dataset.show !== 'all' && card.dataset.status !== b.dataset.show);
+  });
+  document.querySelectorAll('#segs .seg').forEach(card => bindSegment(card, m.segments.find(s => s.id === card.dataset.id)));
+}
+function refreshCount() { if (!current || !$('seg-count')) return; $('seg-count').textContent = `${current.segments.filter(s => s.status === 'valide').length} validés sur ${current.segments.length}`; drawMinimap(current, false); }
+function bindSegment(card, seg) {
+  const saved = card.querySelector('.saved'); let timer;
+  const save = async changes => {
+    saved.textContent = 'Enregistrement…';
+    try {
+      const out = await api('/api/kalam/segments/' + seg.id, json('PATCH', changes)); Object.assign(seg, out);
+      saved.textContent = 'Enregistré'; setTimeout(() => { if (saved.textContent === 'Enregistré') saved.textContent = ''; }, 1800);
+      card.classList.toggle('valide', out.status === 'valide'); card.classList.toggle('a_relire', out.status !== 'valide'); card.dataset.status = out.status; refreshCount();
+    } catch (e) { saved.textContent = 'Échec : ' + e.message; }
+  };
+  card.querySelector('[data-play]').onclick = () => playRange(current.id, seg.start, seg.end, card);
+  const autosize = !CSS.supports('field-sizing', 'content');
+  card.querySelectorAll('textarea').forEach(t => {
+    const fit = () => { if (autosize) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } };
+    requestAnimationFrame(fit);
+    const push = () => { clearTimeout(timer); if (t.value !== seg[t.dataset.f]) save({[t.dataset.f]:t.value}); };
+    t.oninput = () => { fit(); saved.textContent = 'Modifié'; clearTimeout(timer); timer = setTimeout(push, 900); };
+    t.onblur = push;
+  });
+  const v = card.querySelector('.validate');
+  v.onclick = () => { const on = v.getAttribute('aria-pressed') !== 'true'; v.setAttribute('aria-pressed', on); v.querySelector('span').textContent = on ? 'Validé' : 'Valider'; save({status:on ? 'valide' : 'a_relire'}); };
+}
+
+/* mini-carte : onde réelle du média, zones de parole et segments validés */
+async function drawMinimap(m, load = true) {
+  const box = $('minimap'); if (!box) return;
+  const canvas = box.querySelector('canvas'), d = sizeCanvas(canvas), ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+  const x = t => w * t / m.duration;
+  const paint = peaks => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = css('--indigo-soft');
+    m.segments.forEach(s => ctx.fillRect(x(s.start), 0, Math.max(1, x(s.end) - x(s.start)), h));
+    if (peaks) { ctx.fillStyle = css('--ink-2'); ctx.globalAlpha = .55; const step = w / peaks.length;
+      peaks.forEach((p, i) => { const bh = Math.max(d, p * h * .78); ctx.fillRect(i * step, (h - bh) / 2, Math.max(d, step - d), bh); }); ctx.globalAlpha = 1; }
+    ctx.fillStyle = css('--ok');
+    m.segments.filter(s => s.status === 'valide').forEach(s => ctx.fillRect(x(s.start), h - 4 * d, Math.max(1, x(s.end) - x(s.start)), 4 * d));
+  };
+  paint(peaksCache[m.id]);
+  box.onclick = e => { const r = box.getBoundingClientRect(), t = m.duration * (e.clientX - r.left) / r.width; playRange(m.id, t, m.duration, null); box.classList.add('playing'); };
+  if (!load || peaksCache[m.id] || m.duration > 1500) return;
+  try {
+    const buf = await (await fetch(`/api/kalam/media/${m.id}/audio`)).arrayBuffer();
+    const audio = await new OfflineAudioContext(1, 1, 8000).decodeAudioData(buf);
+    const data = audio.getChannelData(0), n = Math.max(40, Math.min(360, Math.floor(w / (3 * d)))), size = Math.floor(data.length / n), peaks = [];
+    for (let i = 0; i < n; i++) { let p = 0; for (let j = i * size; j < (i + 1) * size; j += 8) p = Math.max(p, Math.abs(data[j])); peaks.push(p); }
+    const top = Math.max(...peaks) || 1; peaksCache[m.id] = peaks.map(p => p / top);
+    if (current?.id === m.id) paint(peaksCache[m.id]);
+  } catch { /* l’onde reste facultative */ }
+}
+
+/* ---------- 4. bibliothèque ---------- */
+let searchTimer, libStatus = '';
+function highlight(text, q) { const safe = esc(text); if (!q) return safe; const re = new RegExp('(' + esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); return safe.replace(re, '<mark>$1</mark>'); }
+async function search() {
+  const q = $('q').value.trim();
+  const qs = new URLSearchParams({q, status:libStatus, sort:$('lib-sort').value, limit:200});
+  $('lib-export').href = '/api/kalam/segments/export.jsonl' + (libStatus ? '?status=' + libStatus : '');
+  try {
+    const {total, items} = await api('/api/kalam/segments?' + qs);
+    $('lib-count').textContent = total ? `${total} segment${total > 1 ? 's' : ''}${total > items.length ? `, les ${items.length} premiers affichés` : ''}` : '';
+    $('lib-results').innerHTML = items.length ? items.map(s => `<div class="row" data-media="${s.media_id}" data-start="${s.start}" data-end="${s.end}">
+      <button class="play" data-play aria-label="Écouter ce passage">${icon('play')}</button>
+      <div style="min-width:0"><div class="ph">${highlight(s.phonetic || 'Sans phonétique', q)}</div><div class="fr">${highlight(s.french, q)}</div>
+        <div class="src">${esc(s.media_title)}, à ${tc(s.start)} · <a href="#review" data-open>ouvrir</a></div></div>
+      ${s.status === 'valide' ? '<span class="chip ok">Validé</span>' : '<span class="chip">À relire</span>'}</div>`).join('')
+      : `<div class="card empty"><b>${q ? 'Aucun résultat.' : 'La bibliothèque est vide.'}</b><span>${q ? 'Essayez un autre mot ou une autre graphie.' : 'Les segments transcrits apparaîtront ici.'}</span></div>`;
+    $('lib-results').querySelectorAll('.row').forEach(r => {
+      r.querySelector('[data-play]').onclick = () => playRange(r.dataset.media, +r.dataset.start, +r.dataset.end, r);
+      r.querySelector('[data-open]').onclick = e => { e.preventDefault(); showTab('review', r.dataset.media); };
+    });
+  } catch (e) { $('lib-count').textContent = e.message; }
+}
+$('q').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(search, 250); };
+$('lib-sort').onchange = search;
+document.querySelectorAll('[data-status]').forEach(b => b.onclick = () => {
+  libStatus = b.dataset.status; document.querySelectorAll('[data-status]').forEach(x => x.setAttribute('aria-pressed', x === b)); search();
+});
+
+document.addEventListener('click', e => document.querySelectorAll('details.menu[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.menu[open]').forEach(m => m.open = false); });
+
+const first = location.hash.slice(1);
+if (TABS.includes(first) && first !== 'rec') showTab(first);
+</script>
+</body>
+</html>

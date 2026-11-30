@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+# Données sous droits d'auteur : jamais dans le dépôt
+data/
+corpus*.jsonl*
+index/
+*.faiss
+*.sqlite3
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.pdf
+*.apk

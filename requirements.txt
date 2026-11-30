@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+python-multipart
+numpy
+faiss-cpu
+sentence-transformers
+faster-whisper
+yt-dlp
+boto3
+PyMuPDF
+Pillow
+huggingface_hub

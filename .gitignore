@@ -5,6 +5,10 @@ venv/
 .env
 # Données sous droits d'auteur : jamais dans le dépôt
 data/
+# Exception : index d'URLs (pas de contenu audio/textuel, 207 Ko)
+!data/
+!data/bible/
+!data/bible/audio_urls.json
 corpus*.jsonl*
 index/
 *.faiss
